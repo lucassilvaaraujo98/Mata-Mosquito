@@ -3,6 +3,19 @@ var largura = 0;
 var vidas = 1;
 var tempo = 15;
 
+var criaMosquitoTempo = 1500;
+
+var nivel = window.location.search;
+nivel = nivel.replace('?', '')
+
+if(nivel ==='normal'){
+  criaMosquitoTempo = 1500;
+} else if(nivel ==='dificil'){
+  criaMosquitoTempo = 1000;
+} else if (nivel ==='chucknorris'){
+  criaMosquitoTempo = 750;
+}
+
 function ajustaTamanhoJogo() {
   altura = window.innerHeight;
   largura = window.innerWidth;
@@ -12,24 +25,26 @@ function ajustaTamanhoJogo() {
 
 ajustaTamanhoJogo();
 
-var cronometro = setInterval(function(){
-  tempo -=1;
+var cronometro = setInterval(function () {
+  tempo -= 1;
 
-  if(tempo < 0) {
+  if (tempo < 0) {
     clearInterval(cronometro)
     clearInterval(criaMosquito)
     alert('Vitória!')
+    window.location.href = 'vitoria.html'
 
   } else {
-  document.getElementById('cronometro').innerHTML= tempo;}
+    document.getElementById('cronometro').innerHTML = tempo;
+  }
 
-},1000)
+}, 1000)
 
 function posicaoRandomica() {
   //remove mosquito anterior caso exista
   if (document.getElementById("mosquito")) {
     document.getElementById("mosquito").remove();
-    if (vidas > 3) {
+    if (vidas >= 3) {
       window.location.href = 'fim_de_jogo.html'
     } else {
       document.getElementById("v" + vidas).src = "img/coracao_vazio.png";
